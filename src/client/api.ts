@@ -1,5 +1,5 @@
-import { INSURERS, PROMO_CODES, quote, type ApplicationDraft, type Insurer, type Quote } from "../shared/loan.ts";
-import { clientId } from "./state.ts";
+import { INSURERS, PROMO_CODES, quote, type ApplicationDraft, type Insurer, type Quote } from "../shared/loan.js";
+import { clientId } from "./state.js";
 
 export class ApiError extends Error {
   constructor(
@@ -70,9 +70,45 @@ export const api = {
   promo: (code: string) => call<{ code: string; discount: number }>("POST", "/api/promo", { code }),
   requestOtp: (draft: ApplicationDraft) =>
     call<{ requestId: string; phone: string; demoCode: string; resendIn: number }>("POST", "/api/otp", { draft }),
-  submit: (requestId: string, code: string, draft: ApplicationDraft) =>
-    call<{ id: string; status: string }>("POST", "/api/applications", { requestId, code, draft }),
-  applications: () => call<ApplicationView[]>("GET", "/api/applications"),
-  application: (id: string) => call<ApplicationView>("GET", `/api/applications/${encodeURIComponent(id)}`),
-  cancel: (id: string) => call<void>("DELETE", `/api/applications/${encodeURIComponent(id)}`),
+  async submit(requestId: string, code: string, draft: ApplicationDraft) {
+    const res = await call<{ id: string; status: string; token: string }>("POST", "/api/applications", {
+      requestId,
+      code,
+      draft,
+      existing: storedTokens().map((t) => t.token),
+    });
+    storeTokens([...storedTokens(), { id: res.id, token: res.token }]);
+    return res;
+  },
+  applications: () => {
+    const tokens = storedTokens().map((t) => t.token);
+    return tokens.length
+      ? call<ApplicationView[]>("POST", "/api/applications/lookup", { tokens })
+      : Promise.resolve([] as ApplicationView[]);
+  },
+  async application(id: string) {
+    const found = (await api.applications()).find((a) => a.id === id);
+    if (!found) throw new ApiError("განაცხადი ვერ მოიძებნა", 404, {});
+    return found;
+  },
+  async cancel(id: string) {
+    storeTokens(storedTokens().filter((t) => t.id !== id));
+  },
 };
+
+// The server keeps no database: each application comes back as a signed token that the
+// app stores here and shows to the server again when it needs the application's status.
+const APPS_KEY = "applications";
+
+function storedTokens(): { id: string; token: string }[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(APPS_KEY) ?? "[]");
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function storeTokens(list: { id: string; token: string }[]): void {
+  localStorage.setItem(APPS_KEY, JSON.stringify(list));
+}

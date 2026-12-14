@@ -7,10 +7,10 @@ import {
   formatCadastral,
   isValidLink,
   type PropertyType,
-} from "../../shared/loan.ts";
-import { api, type OwnedProperty } from "../api.ts";
-import type { Screen } from "../router.ts";
-import { save, state, type PropertyState } from "../state.ts";
+} from "../../shared/loan.js";
+import { api, type OwnedProperty } from "../api.js";
+import type { Screen } from "../router.js";
+import { save, state, type PropertyState } from "../state.js";
 import {
   $,
   esc,
@@ -23,8 +23,8 @@ import {
   secondaryButton,
   setEnabled,
   toast,
-} from "../ui.ts";
-import { bindBack, flowScreen } from "./flow-basics.ts";
+} from "../ui.js";
+import { bindBack, flowScreen } from "./flow-basics.js";
 
 // ---- 4. own contribution & cadastral codes ------------------------------------------
 

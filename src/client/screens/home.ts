@@ -1,8 +1,8 @@
 // Entry screens from the current app: Products → New product → Loans.
-import { api, type ApplicationView } from "../api.ts";
-import type { Screen } from "../router.ts";
-import { resetFlow } from "../state.ts";
-import { $, el, esc, icon, money, navBar, toast } from "../ui.ts";
+import { api, type ApplicationView } from "../api.js";
+import type { Screen } from "../router.js";
+import { resetFlow } from "../state.js";
+import { $, el, esc, icon, money, navBar, toast } from "../ui.js";
 
 export const STATUS_LABEL: Record<ApplicationView["status"], string> = {
   submitted: "გაგზავნილია",

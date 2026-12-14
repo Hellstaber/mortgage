@@ -1,5 +1,5 @@
 // Application draft kept in sessionStorage so a reload keeps the user's progress.
-import { DEFAULT_TERM, CONSENTS, type ApplicationDraft, type PropertyType, type Purpose } from "../shared/loan.ts";
+import { DEFAULT_TERM, CONSENTS, type ApplicationDraft, type PropertyType, type Purpose } from "../shared/loan.js";
 
 export interface PhotoItem {
   id: string;

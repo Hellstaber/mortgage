@@ -1,8 +1,8 @@
 // Mortgage flow, steps 6–8 (insurance, summary, terms) plus OTP, result and status screens.
-import { CONSENTS, INSURERS, PROPERTY_TYPES, PURPOSES } from "../../shared/loan.ts";
-import { ApiError, api, type ApplicationView } from "../api.ts";
-import { onLeave, type Screen } from "../router.ts";
-import { resetFlow, save, state, toDraft } from "../state.ts";
+import { CONSENTS, INSURERS, PROPERTY_TYPES, PURPOSES } from "../../shared/loan.js";
+import { ApiError, api, type ApplicationView } from "../api.js";
+import { onLeave, type Screen } from "../router.js";
+import { resetFlow, save, state, toDraft } from "../state.js";
 import {
   $,
   $$,
@@ -21,9 +21,9 @@ import {
   setLoading,
   smsBanner,
   toast,
-} from "../ui.ts";
-import { bindBack, flowScreen } from "./flow-basics.ts";
-import { STATUS_LABEL } from "./home.ts";
+} from "../ui.js";
+import { bindBack, flowScreen } from "./flow-basics.js";
+import { STATUS_LABEL } from "./home.js";
 
 // ---- 6. insurance ----------------------------------------------------------------------
 

@@ -1,11 +1,11 @@
-import { CADASTRAL_RE } from "../shared/loan.ts";
-import { route, startRouter } from "./router.ts";
-import { amountScreen, introScreen, purposeScreen } from "./screens/flow-basics.ts";
-import { errorScreen, insuranceScreen, statusScreen, successScreen, summaryScreen, termsScreen } from "./screens/flow-final.ts";
-import { detailsScreen, propertyScreen } from "./screens/flow-property.ts";
-import { loansScreen, newProductScreen, productsScreen } from "./screens/home.ts";
-import { state } from "./state.ts";
-import { $, setPhoneRoot } from "./ui.ts";
+import { CADASTRAL_RE } from "../shared/loan.js";
+import { route, startRouter } from "./router.js";
+import { amountScreen, introScreen, purposeScreen } from "./screens/flow-basics.js";
+import { errorScreen, insuranceScreen, statusScreen, successScreen, summaryScreen, termsScreen } from "./screens/flow-final.js";
+import { detailsScreen, propertyScreen } from "./screens/flow-property.js";
+import { loansScreen, newProductScreen, productsScreen } from "./screens/home.js";
+import { state } from "./state.js";
+import { $, setPhoneRoot } from "./ui.js";
 
 // Guards: a step needs the answers of the steps before it (e.g. after a reload mid-flow).
 const needPurpose = () => (state.purpose ? undefined : "/mortgage/purpose");

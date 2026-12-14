@@ -1,9 +1,9 @@
 // Mortgage flow, steps 1–3: intro, purpose, amount & term.
-import { AMOUNT_MAX, AMOUNT_MIN, INSURERS, PURPOSES, TERMS, type Quote } from "../../shared/loan.ts";
-import { api } from "../api.ts";
-import { onLeave, type Ctx, type Screen } from "../router.ts";
-import { save, state } from "../state.ts";
-import { $, $$, el, esc, groupDigits, money, navBar, parseAmount, pct, primaryButton, setEnabled, setLoading } from "../ui.ts";
+import { AMOUNT_MAX, AMOUNT_MIN, INSURERS, PURPOSES, TERMS, type Quote } from "../../shared/loan.js";
+import { api } from "../api.js";
+import { onLeave, type Ctx, type Screen } from "../router.js";
+import { save, state } from "../state.js";
+import { $, $$, el, esc, groupDigits, money, navBar, parseAmount, pct, primaryButton, setEnabled, setLoading } from "../ui.js";
 
 export const TITLE = "იპოთეკური სესხი";
 export const TOTAL_STEPS = 8;

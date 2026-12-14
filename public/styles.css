@@ -119,6 +119,8 @@ ul, ol { list-style: none; }
   scrollbar-width: none;
 }
 .content::-webkit-scrollbar { display: none; }
+/* Blocks keep their height and the content scrolls, instead of short screens squeezing them. */
+.content > * { flex-shrink: 0; }
 .footer {
   padding: 16px var(--pad) var(--bottom-safe);
   background: var(--bg);

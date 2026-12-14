@@ -100,6 +100,7 @@ export const propertyScreen: Screen = async (ctx) => {
             }
           </div>
           <p class="field__error" id="code-err-${i}" hidden>საკადასტრო კოდის ფორმატი: 01.14.16.012.081</p>
+          <p class="field__error" id="code-dup-${i}" hidden>ეს საკადასტრო კოდი უკვე დამატებულია</p>
         </div>`,
       )
       .join("");
@@ -111,9 +112,29 @@ export const propertyScreen: Screen = async (ctx) => {
     return [...manual.filter((c) => CADASTRAL_RE.test(c)), ...fromOwned];
   }
 
+  /** A typed code is a duplicate if an earlier field or a chosen own property has it. */
+  function isDuplicate(i: number): boolean {
+    const code = manual[i];
+    if (!CADASTRAL_RE.test(code)) return false;
+    return manual.slice(0, i).includes(code) || owned.some((o) => chosen.has(o.id) && o.cadastral === code);
+  }
+
   function update(): void {
     const anyInvalid = manual.some((c) => c !== "" && !CADASTRAL_RE.test(c));
-    setEnabled(next, codeList().length > 0 && !anyInvalid);
+    let anyDuplicate = false;
+    manual.forEach((_c, i) => {
+      const dup = isDuplicate(i);
+      anyDuplicate ||= dup;
+      const err = codesBox.querySelector<HTMLElement>(`#code-dup-${i}`);
+      if (err) err.hidden = !dup;
+      const input = codesBox.querySelector<HTMLInputElement>(`[data-code="${i}"]`);
+      if (input) {
+        const formatBad = !$(codesBox, `#code-err-${i}`).hidden;
+        input.closest(".field")!.classList.toggle("is-invalid", dup || formatBad);
+        input.setAttribute("aria-describedby", dup ? `code-dup-${i}` : `code-err-${i}`);
+      }
+    });
+    setEnabled(next, codeList().length > 0 && !anyInvalid && !anyDuplicate);
     if (!isPurchase) {
       const label = $(screen, "[data-owned-label]");
       label.textContent = chosen.size ? `არჩეულია ${chosen.size} ქონება` : "აირჩიე უძრავი ქონება";
@@ -134,7 +155,7 @@ export const propertyScreen: Screen = async (ctx) => {
     input.value = formatCadastral(input.value);
     manual[i] = input.value;
     const err = $(codesBox, `#code-err-${i}`);
-    if (CADASTRAL_RE.test(input.value)) err.hidden = true;
+    if (CADASTRAL_RE.test(input.value) || input.value === "") err.hidden = true;
     const clear = input.parentElement!.querySelector(".field__clear");
     if (!!input.value !== !!clear && manual.length === 1) {
       renderCodes();
@@ -153,7 +174,7 @@ export const propertyScreen: Screen = async (ctx) => {
       if (Number.isNaN(i)) return;
       const bad = input.value !== "" && !CADASTRAL_RE.test(input.value);
       $(codesBox, `#code-err-${i}`).hidden = !bad;
-      input.closest(".field")!.classList.toggle("is-invalid", bad);
+      update();
     },
     true,
   );

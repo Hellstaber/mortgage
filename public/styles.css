@@ -213,16 +213,18 @@ ul, ol { list-style: none; }
 .home__cta { padding: 0 var(--pad) 12px; }
 .home__cta .btn { gap: 10px; font-size: 14px; white-space: nowrap; padding: 0 20px; }
 .tabbar {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
-  margin: 0 12px calc(var(--bottom-safe) - 6px); padding: 6px; border-radius: 28px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+  margin: 0 8px calc(var(--bottom-safe) - 6px); padding: 4px; border-radius: 28px;
   background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,.08), 0 0 0 1px var(--alpha-50);
 }
 .tabbar__item {
-  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px;
-  font-size: 9.5px; line-height: 12px; color: var(--gray-800); border-radius: 22px; text-align: center;
-  white-space: nowrap; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  padding: 8px 1px; min-height: 56px;
+  font-size: 9.5px; line-height: 11px; letter-spacing: -0.01em; color: var(--gray-800);
+  border-radius: 22px; text-align: center;
 }
-.tabbar__item > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* Whole words only: a long label wraps onto a second line instead of being cut off. */
+.tabbar__item > span:last-child { max-width: 100%; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .tabbar__item.is-active { background: #fdeceb; color: var(--primary-500); }
 
 .card-list { display: flex; flex-direction: column; gap: 12px; }
